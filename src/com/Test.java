@@ -19,7 +19,8 @@ public class Test {
      empllist.add(new Employee("Arti", 25, 2500));
      empllist.add(new Employee("Romana", 26, 2500));
 
-  //   Comparator<Employee> comEmp=Comparator.comparing(Employee::getSalary);
+     Comparator<Employee> comEmp=Comparator.comparing(Employee::getSalary);
+     
    Entry<Double, List<String>> map=  empllist.stream().collect(Collectors.groupingBy(Employee::getSalary,
 		   Collectors.mapping(Employee::getName, Collectors.toList()))).entrySet().stream()
      .sorted(Collections.reverseOrder(Map.Entry.comparingByKey())).collect(Collectors.toList()).get(1);
